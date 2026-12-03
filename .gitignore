@@ -1,0 +1,22 @@
+# Build results
+bin/
+obj/
+artifacts/
+*.nupkg
+*.snupkg
+
+# IDEs
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.DotSettings.user
+
+# macOS
+.DS_Store
+
+# Test results
+TestResults/
+*.trx

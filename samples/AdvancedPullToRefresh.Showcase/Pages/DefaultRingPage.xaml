@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             xmlns:pages="clr-namespace:AdvancedPullToRefresh.Showcase.Pages"
+             xmlns:indicators="clr-namespace:AdvancedPullToRefresh.Showcase.Indicators"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.DefaultRingPage"
+             x:Name="Page"
+             x:DataType="vm:FeedViewModel"
+             Title="Default ring">
+
+    <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
+                           Command="{Binding RefreshCommand}">
+
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+            <CollectionView.Header>
+                <Label Text="PULL DOWN · NO TEMPLATE: THE REFRESHRING" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+            </CollectionView.Header>
+        </CollectionView>
+    </ptr:PullToRefreshView>
+
+</ContentPage>

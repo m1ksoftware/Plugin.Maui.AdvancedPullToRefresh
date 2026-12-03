@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             xmlns:pages="clr-namespace:AdvancedPullToRefresh.Showcase.Pages"
+             xmlns:indicators="clr-namespace:AdvancedPullToRefresh.Showcase.Indicators"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.OverlayPage"
+             x:Name="Page"
+             x:DataType="vm:FeedViewModel"
+             Title="Overlay">
+
+    <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
+                           Command="{Binding RefreshCommand}"
+                           Mode="Overlay"
+                           IndicatorHeight="76">
+        <ptr:PullToRefreshView.IndicatorTemplate>
+            <DataTemplate x:DataType="ptr:PullIndicatorContext">
+                <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                        BackgroundColor="White" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.2" Radius="8" Offset="0,2" />
+                    </Border.Shadow>
+                    <ptr:RefreshRing WidthRequest="24" HeightRequest="24" Progress="{Binding Progress}"
+                                     IsSpinning="{Binding IsRefreshing}" Color="{StaticResource Primary}"
+                                     TrackColor="Transparent" Thickness="3" />
+                </Border>
+            </DataTemplate>
+        </ptr:PullToRefreshView.IndicatorTemplate>
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+            <CollectionView.Header>
+                <Label Text="PULL DOWN · THE LIST STAYS STILL" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+            </CollectionView.Header>
+        </CollectionView>
+    </ptr:PullToRefreshView>
+
+</ContentPage>

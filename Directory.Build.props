@@ -1,0 +1,18 @@
+<Project>
+
+	<!-- Shared by the library, the tests and the showcase -->
+	<PropertyGroup>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<Authors>Michele Nucci</Authors>
+		<Copyright>Copyright (c) 2026 Michele Nucci</Copyright>
+		<RepositoryUrl>https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+
+		<!-- Reproducible packages on the build server (paths of the sources mapped by Source Link) -->
+		<ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+</Project>

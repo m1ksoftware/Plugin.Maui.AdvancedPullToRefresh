@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- The same app on .NET 10 (LTS) and .NET 11: choose with -f, e.g. -f net10.0-android -->
+		<TargetFrameworks>net10.0-android;net10.0-ios;net11.0-android;net11.0-ios</TargetFrameworks>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>AdvancedPullToRefresh.Showcase</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<IsPackable>false</IsPackable>
+
+		<ApplicationTitle>PTR Showcase</ApplicationTitle>
+		<ApplicationId>com.m1ksoftware.ptrshowcase</ApplicationId>
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+
+		<!-- .NET 10 for iOS asks for the Xcode of its time (26.0): the showcase builds with the current one too -->
+		<ValidateXcodeVersion Condition="'$(TargetFramework)' == 'net10.0-ios'">false</ValidateXcodeVersion>
+
+		<!-- Compiled bindings everywhere -->
+		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#3D3AC4" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#3D3AC4" BaseSize="128,128" />
+		<MauiImage Include="Resources\Images\*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Plugin.Maui.AdvancedPullToRefresh\Plugin.Maui.AdvancedPullToRefresh.csproj" />
+	</ItemGroup>
+
+</Project>

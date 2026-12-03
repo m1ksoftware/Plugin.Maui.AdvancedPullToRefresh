@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.CodeRefreshPage"
+             x:DataType="vm:FeedViewModel"
+             Title="Refresh from code">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Refresh" Command="{Binding RefreshFromCodeCommand}" AutomationId="RefreshButton" />
+    </ContentPage.ToolbarItems>
+
+    <!-- The first load and the toolbar button set IsRefreshing: the same indicator, without the command of the pull.
+         The pull starts only with messages (IsPullEnabled); the result stays visible for a moment (CompletionHoldTime);
+         the screen reader hears the start and the end -->
+    <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
+                           Command="{Binding RefreshCommand}"
+                           IsPullEnabled="{Binding HasItems}"
+                           IndicatorHeight="88"
+                           CompletionHoldTime="0:0:0.9"
+                           RefreshingAnnouncement="Loading new messages"
+                           RefreshedAnnouncement="Messages are up to date">
+        <ptr:PullToRefreshView.IndicatorTemplate>
+            <DataTemplate x:DataType="ptr:PullIndicatorContext">
+                <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="8">
+                        <VerticalStackLayout.Triggers>
+                            <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding IsCompleting}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </VerticalStackLayout.Triggers>
+                        <ptr:RefreshRing WidthRequest="32" HeightRequest="32" HorizontalOptions="Center"
+                                         Progress="{Binding Progress}" IsSpinning="{Binding IsRefreshing}"
+                                         Color="{StaticResource Primary}" TrackColor="{StaticResource PrimarySoft}" />
+                        <Label Text="Pull for new messages" Style="{StaticResource Secondary}" HorizontalTextAlignment="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsRefreshing}" Value="True">
+                                    <Setter Property="Text" Value="Loading new messages…" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding IsCompleting}" VerticalOptions="Center">
+                        <Image Source="check.png" WidthRequest="22" HeightRequest="22" />
+                        <Label Text="Up to date" FontAttributes="Bold" TextColor="{StaticResource Success}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </DataTemplate>
+        </ptr:PullToRefreshView.IndicatorTemplate>
+
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+            <CollectionView.Header>
+                <Label Text="FIRST LOAD AND TOOLBAR BUTTON SET ISREFRESHING" Style="{StaticResource Caption}"
+                       Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+            </CollectionView.Header>
+        </CollectionView>
+    </ptr:PullToRefreshView>
+
+</ContentPage>

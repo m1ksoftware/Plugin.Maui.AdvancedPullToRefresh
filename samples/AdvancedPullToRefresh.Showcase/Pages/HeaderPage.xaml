@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.HeaderPage"
+             x:DataType="vm:FeedViewModel"
+             Title="Header over the list">
+
+    <Grid>
+        <!-- The list scrolls under the header: its first item starts below it (Header spacer), the indicator appears
+             below it (IndicatorOffset) -->
+        <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
+                               Command="{Binding RefreshCommand}"
+                               IndicatorOffset="{Binding Height, Source={x:Reference Header}, x:DataType=Border}">
+            <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+                <CollectionView.Header>
+                    <BoxView Color="{StaticResource PageBackground}"
+                             HeightRequest="{Binding Height, Source={x:Reference Header}, x:DataType=Border}" />
+                </CollectionView.Header>
+            </CollectionView>
+        </ptr:PullToRefreshView>
+
+        <Border x:Name="Header" VerticalOptions="Start" StrokeThickness="0" BackgroundColor="#E6F5F5FA" Padding="20,4,20,14">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Inbox" Style="{StaticResource Title}" />
+                <Label Text="A translucent header over the list: the indicator appears under it." Style="{StaticResource Secondary}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentPage>

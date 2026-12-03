@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:AdvancedPullToRefresh.Showcase.Models"
+             xmlns:pages="clr-namespace:AdvancedPullToRefresh.Showcase.Pages"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.CatalogPage"
+             x:DataType="pages:CatalogPage"
+             Title="Showcase">
+
+    <CollectionView ItemsSource="{Binding Demos}" SelectionMode="None">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,8,20,12" Spacing="8">
+                <Label Text="Advanced Pull-to-Refresh" Style="{StaticResource Title}" />
+                <Label Text="One control, your indicator. Open a demo and pull the list down." Style="{StaticResource Secondary}" FontSize="15" />
+                <Border BackgroundColor="{StaticResource PrimarySoft}" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                        Padding="10,6" HorizontalOptions="Start">
+                    <Label Text="{Binding RuntimeInfo}" TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold" />
+                </Border>
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Demo">
+                <Border Margin="16,6" Padding="16,14" BackgroundColor="{StaticResource Surface}" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16" AutomationId="{Binding Route}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDemoTapped" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}" FontSize="17" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" Style="{StaticResource Secondary}" FontSize="14" />
+                            <Label Text="{Binding Tag}" TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold" Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                        <Image Grid.Column="1" Source="chevron_right.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <BoxView HeightRequest="24" Color="Transparent" />
+        </CollectionView.Footer>
+    </CollectionView>
+
+</ContentPage>

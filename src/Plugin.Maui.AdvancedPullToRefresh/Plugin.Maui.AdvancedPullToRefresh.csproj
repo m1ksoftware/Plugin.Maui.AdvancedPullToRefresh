@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- .NET 10 (LTS) and .NET 11. The plain targets hold the platform independent logic, for the unit tests; the
+		     control works on Android and iOS -->
+		<TargetFrameworks>net10.0;net10.0-android;net10.0-ios;net11.0;net11.0-android;net11.0-ios</TargetFrameworks>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<RootNamespace>Plugin.Maui.AdvancedPullToRefresh</RootNamespace>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+
+		<!-- Every public member is documented: missing comments fail the build -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1570;CS1572;CS1573;CS1574</WarningsAsErrors>
+	</PropertyGroup>
+
+	<!-- NuGet package. The version comes from the tag of the release (scripts/pack.sh, release workflow) -->
+	<PropertyGroup>
+		<PackageId>Plugin.Maui.AdvancedPullToRefresh</PackageId>
+		<Version>1.0.0</Version>
+		<Title>Advanced Pull-to-Refresh for .NET MAUI</Title>
+		<Description>Pull-to-refresh for .NET MAUI CollectionView with an indicator of your own: a ring that fills, an arrow that turns, an animated logo. The control handles the native gesture on Android and iOS (push or overlay), the phases and the command; your template shows them through bindings or callbacks. Refresh from code, screen reader announcements, .NET 10 and .NET 11.</Description>
+		<PackageTags>maui;dotnet-maui;pull-to-refresh;refresh;collectionview;android;ios;indicator;animation</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>icon.png</PackageIcon>
+		<PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+		<PackageReleaseNotes>$(RepositoryUrl)/blob/main/CHANGELOG.md</PackageReleaseNotes>
+		<IsPackable>true</IsPackable>
+
+		<!-- Source Link (included in the SDK): debugging steps into the sources on GitHub -->
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+		<!-- Checks the package (all the targets, the public API between versions once a baseline exists) -->
+		<EnablePackageValidation>true</EnablePackageValidation>
+	</PropertyGroup>
+
+	<!-- The lowest MAUI of each .NET: the apps can use any later service release -->
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net10.0'))">
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.0" />
+	</ItemGroup>
+
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net11.0'))">
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
+		<InternalsVisibleTo Include="Plugin.Maui.AdvancedPullToRefresh.Tests" />
+	</ItemGroup>
+
+</Project>

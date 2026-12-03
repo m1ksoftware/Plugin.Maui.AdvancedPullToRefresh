@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             xmlns:pages="clr-namespace:AdvancedPullToRefresh.Showcase.Pages"
+             xmlns:indicators="clr-namespace:AdvancedPullToRefresh.Showcase.Indicators"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.BrandPage"
+             x:Name="Page"
+             x:DataType="vm:FeedViewModel"
+             Title="Your brand">
+
+    <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
+                           Command="{Binding RefreshCommand}"
+                           IndicatorHeight="116"
+                           IndicatorMotion="Pinned">
+        <ptr:PullToRefreshView.IndicatorTemplate>
+            <DataTemplate x:DataType="ptr:PullIndicatorContext">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Grid WidthRequest="52" HeightRequest="52" HorizontalOptions="Center">
+                        <ptr:RefreshRing Progress="{Binding Progress}" IsSpinning="{Binding IsRefreshing}"
+                                         Color="#F2476A" TrackColor="#F3E3E8" Thickness="3" />
+                        <Image Source="brand_mark.png" WidthRequest="26" HeightRequest="26" />
+                    </Grid>
+                    <Label Text="Pull to refresh" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsArmed}" Value="True">
+                                <Setter Property="Text" Value="Release to refresh" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsRefreshing}" Value="True">
+                                <Setter Property="Text" Value="Refreshing…" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Label Text="{Binding Feed.LastUpdatedText, Source={x:Reference Page}, x:DataType=pages:BrandPage}"
+                           Style="{StaticResource Secondary}" FontSize="11" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </DataTemplate>
+        </ptr:PullToRefreshView.IndicatorTemplate>
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+            <CollectionView.Header>
+                <Label Text="PULL DOWN · RING, LOGO AND TEXTS" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+            </CollectionView.Header>
+        </CollectionView>
+    </ptr:PullToRefreshView>
+
+</ContentPage>

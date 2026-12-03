@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arc of the ring while refreshing (Plugin.Maui.AdvancedPullToRefresh): 30% of the circle from the top, round caps.
+     Drawn white and tinted with RefreshRing.Color. Viewport 100: stroke 6 is the default line of 3 on a ring of 52.
+     The group "rotation" is turned by appr_ring_spin.xml. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group
+        android:name="rotation"
+        android:pivotX="50"
+        android:pivotY="50">
+        <path
+            android:pathData="M50,3 A47,47 0 0,1 94.70,64.52"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+    </group>
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turning arc of the ring while refreshing. AnimatedVectorDrawable: since Android 7 its animations run on the
+     RenderThread, so the ring keeps turning while the UI thread is busy. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/appr_ring_arc">
+    <target
+        android:name="rotation"
+        android:animation="@animator/appr_ring_rotation" />
+</animated-vector>

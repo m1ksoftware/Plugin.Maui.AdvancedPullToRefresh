@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ptr="clr-namespace:Plugin.Maui.AdvancedPullToRefresh;assembly=Plugin.Maui.AdvancedPullToRefresh"
+             xmlns:vm="clr-namespace:AdvancedPullToRefresh.Showcase.ViewModels"
+             x:Class="AdvancedPullToRefresh.Showcase.Pages.PlaygroundPage"
+             x:DataType="vm:FeedViewModel"
+             Title="Playground">
+
+    <!-- List and settings: one above the other, side by side in wide windows (code-behind) -->
+    <Grid x:Name="Root" RowDefinitions="*,Auto" ColumnDefinitions="*">
+
+        <ptr:PullToRefreshView x:Name="Pull"
+                               AutomationId="PlaygroundPull"
+                               IsRefreshing="{Binding IsRefreshing}"
+                               Command="{Binding RefreshCommand}"
+                               IsPullEnabled="{Binding HasItems}"
+                               StateChanged="OnStateChanged"
+                               PullChanged="OnPullChanged"
+                               Refreshing="OnRefreshing">
+            <!-- The values of the context, live -->
+            <ptr:PullToRefreshView.IndicatorTemplate>
+                <DataTemplate x:DataType="ptr:PullIndicatorContext">
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                        <ptr:RefreshRing WidthRequest="32" HeightRequest="32" Progress="{Binding Progress}"
+                                         IsSpinning="{Binding IsRefreshing}" Color="{StaticResource Primary}"
+                                         TrackColor="{StaticResource PrimarySoft}" />
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding State}" FontAttributes="Bold" FontSize="14" />
+                            <Label Style="{StaticResource Secondary}" FontSize="12">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Progress, StringFormat='progress {0:0.00}'}" />
+                                        <Span Text=" · " />
+                                        <Span Text="{Binding Distance, StringFormat='{0:0} pt'}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </ptr:PullToRefreshView.IndicatorTemplate>
+
+            <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+                <CollectionView.EmptyView>
+                    <Label Text="The list is empty, so the pull is off (IsPullEnabled). Tap Fill, or Refresh from code."
+                           Style="{StaticResource Secondary}" HorizontalTextAlignment="Center" Margin="32,48" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </ptr:PullToRefreshView>
+
+        <Border x:Name="Panel" Grid.Row="1" StrokeThickness="0" BackgroundColor="{StaticResource PageBackground}">
+            <ScrollView x:Name="PanelScroll">
+                <VerticalStackLayout x:Name="Settings" Padding="16,12,16,24" Spacing="10" />
+            </ScrollView>
+        </Border>
+    </Grid>
+
+</ContentPage>
