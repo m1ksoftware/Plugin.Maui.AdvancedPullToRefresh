@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/icon.png" width="96" alt="" />
+<img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/icon.png" width="96" alt="" />
 
 # Advanced Pull-to-Refresh for .NET MAUI
 
@@ -12,11 +12,11 @@ A ring around your logo, an arrow that turns, bouncing dots, a Lottie animation:
 [![CI](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/actions/workflows/ci.yml/badge.svg)](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-3D3AC4)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22A06B.svg)](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22A06B.svg)](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/master/LICENSE)
 
 | Your brand | Overlay | Bouncing dots | Turning arrow |
 |:---:|:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/demo/brand.gif" width="200" alt="A ring around a logo that fills while pulling" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/demo/overlay.gif" width="200" alt="A floating indicator over a still list" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/demo/dots.gif" width="200" alt="Three dots that appear and bounce" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/demo/arrow.gif" width="200" alt="An arrow that turns past the threshold" /> |
+| <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/demo/brand.gif" width="200" alt="A ring around a logo that fills while pulling" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/demo/overlay.gif" width="200" alt="A floating indicator over a still list" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/demo/dots.gif" width="200" alt="Three dots that appear and bounce" /> | <img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/demo/arrow.gif" width="200" alt="An arrow that turns past the threshold" /> |
 
 </div>
 
@@ -178,7 +178,7 @@ background of the `CollectionView`. Give the list the color of what is above it 
 items their own background, otherwise a white band appears between a colored header and the indicator. The Showcase
 does this: gray list, white rows.
 
-<p align="center"><img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/main/assets/demo/header.gif" width="240" alt="A translucent header over the list: the indicator appears under it" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/master/assets/demo/header.gif" width="240" alt="A translucent header over the list: the indicator appears under it" /></p>
 
 ## Refresh from code
 
@@ -239,7 +239,7 @@ the render thread of the platform (Core Animation, `AnimatedVectorDrawable`).
 
 ## Showcase app
 
-[`samples/AdvancedPullToRefresh.Showcase`](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/tree/main/samples/AdvancedPullToRefresh.Showcase) has a demo for every feature and a
+[`samples/AdvancedPullToRefresh.Showcase`](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/tree/master/samples/AdvancedPullToRefresh.Showcase) has a demo for every feature and a
 playground with every property live and the events of the control. The same app builds for both versions of .NET:
 
 ```shell
@@ -270,7 +270,7 @@ Ideas and bugs: [open an issue](https://github.com/m1ksoftware/Plugin.Maui.Advan
 
 Pull requests are welcome. Build and test with `scripts/pack.sh` (macOS, the .NET SDK of `global.json`, the MAUI
 workload and Xcode). Every public member has XML documentation and the logic has unit tests. Releases:
-[docs/RELEASING.md](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/main/docs/RELEASING.md).
+[docs/RELEASING.md](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/master/docs/RELEASING.md).
 
 ## Support the project
 
@@ -283,4 +283,4 @@ A star on GitHub, an issue or a pull request help a lot too. Thank you!
 
 ## License
 
-[MIT](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/main/LICENSE) © 2026 Michele Nucci
+[MIT](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/blob/master/LICENSE) © 2026 Michele Nucci

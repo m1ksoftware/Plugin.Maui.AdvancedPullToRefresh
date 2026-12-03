@@ -20,11 +20,13 @@ the library, publishes the package on nuget.org and creates the GitHub release w
 
 1. Check locally: `scripts/pack.sh X.Y.Z`, then try the package in an app (`dotnet nuget add source ./artifacts`).
 2. Move the notes of `[Unreleased]` in `CHANGELOG.md` to a new section `[X.Y.Z]`, with the links at the bottom.
+   If `README.md` changed, apply the same changes to `docs/README.nuget.md`, the README of the package: nuget.org
+   renders Markdown only, so that copy has no HTML (`<img>`, `<div>`, `<br />`...).
 3. Commit, then tag and push:
 
    ```shell
    git tag vX.Y.Z
-   git push origin main vX.Y.Z
+   git push origin master vX.Y.Z
    ```
 
 4. Follow the workflow in *Actions*. A version with a hyphen (`-preview.1`) is published as a prerelease, also on

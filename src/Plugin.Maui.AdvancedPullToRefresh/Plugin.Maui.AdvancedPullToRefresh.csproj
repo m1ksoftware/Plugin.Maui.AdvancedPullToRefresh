@@ -27,7 +27,7 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-		<PackageReleaseNotes>$(RepositoryUrl)/blob/main/CHANGELOG.md</PackageReleaseNotes>
+		<PackageReleaseNotes>$(RepositoryUrl)/blob/master/CHANGELOG.md</PackageReleaseNotes>
 		<IsPackable>true</IsPackable>
 
 		<!-- Source Link (included in the SDK): debugging steps into the sources on GitHub -->
@@ -50,7 +50,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<!-- nuget.org renders Markdown only: the package gets a copy of README.md without HTML -->
+		<None Include="..\..\docs\README.nuget.md" Pack="true" PackagePath="\README.md" />
 		<None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
 		<InternalsVisibleTo Include="Plugin.Maui.AdvancedPullToRefresh.Tests" />
 	</ItemGroup>
