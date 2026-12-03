@@ -36,5 +36,6 @@ the library, publishes the package on nuget.org and creates the GitHub release w
 
 [Semantic Versioning](https://semver.org/): since 1.0.0 the public API is stable. A fix is a patch (1.0.1), a new
 feature that keeps the existing API is a minor version (1.1.0), a change that breaks the API is a major version (2.0.0).
-After a release, package validation can compare the public API with the previous one: set
-`PackageValidationBaselineVersion` in the project to the last published version.
+After a release, package validation compares the public API with the last published version: once the package is on
+nuget.org, set both `PackageValidationBaselineVersion` and `Version` in the project to the version just released. The
+CI packs `<Version>-ci.<run>`, and validation fails if its assembly version is lower than the baseline.

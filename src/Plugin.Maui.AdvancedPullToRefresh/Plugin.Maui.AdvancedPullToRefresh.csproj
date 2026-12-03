@@ -38,6 +38,7 @@
 
 		<!-- Checks the package (all the targets, the public API between versions once a baseline exists) -->
 		<EnablePackageValidation>true</EnablePackageValidation>
+		<PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
 	</PropertyGroup>
 
 	<!-- The lowest MAUI of each .NET: the apps can use any later service release -->

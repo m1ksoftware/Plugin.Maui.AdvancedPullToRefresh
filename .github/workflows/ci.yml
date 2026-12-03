@@ -25,8 +25,12 @@ jobs:
       - name: MAUI workload
         run: dotnet workload install maui
 
+      # The version of the project with a CI suffix (1.0.0-ci.42): package validation needs an assembly version not
+      # lower than the baseline (PackageValidationBaselineVersion)
       - name: Build, test and pack
-        run: scripts/pack.sh 0.0.0-ci.${{ github.run_number }}
+        run: |
+          VERSION=$(dotnet msbuild src/Plugin.Maui.AdvancedPullToRefresh -getProperty:Version)
+          scripts/pack.sh "$VERSION-ci.${{ github.run_number }}"
 
       - name: Showcase (both .NET versions, Android)
         run: |
