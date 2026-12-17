@@ -545,8 +545,10 @@ public partial class PullToRefreshView : ContentView
 			HorizontalOptions = LayoutOptions.Center,
 			VerticalOptions = LayoutOptions.Center,
 		};
-		ring.SetBinding(RefreshRing.ProgressProperty, nameof(PullIndicatorContext.Progress));
-		ring.SetBinding(RefreshRing.IsSpinningProperty, nameof(PullIndicatorContext.IsRefreshing));
+
+		// Typed bindings: no reflection, safe for trimmed and NativeAOT apps
+		ring.SetBinding(RefreshRing.ProgressProperty, static (PullIndicatorContext context) => context.Progress);
+		ring.SetBinding(RefreshRing.IsSpinningProperty, static (PullIndicatorContext context) => context.IsRefreshing);
 		this.indicatorHost.Content = ring;
 	}
 

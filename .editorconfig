@@ -26,3 +26,8 @@ csharp_new_line_before_open_brace = all
 # Header of every C# file (IDE0073: new files get it, the quick fix adds it where missing)
 file_header_template = Copyright (c) 2026 Michele Nucci.\nLicensed under the MIT License. See LICENSE in the repository root for details.
 dotnet_diagnostic.IDE0073.severity = warning
+
+# Library: the diagnostics of the trimming and NativeAOT analyzers are errors (enabled in its project file)
+[src/**.cs]
+dotnet_analyzer_diagnostic.category-Trimming.severity = error
+dotnet_analyzer_diagnostic.category-AOT.severity = error

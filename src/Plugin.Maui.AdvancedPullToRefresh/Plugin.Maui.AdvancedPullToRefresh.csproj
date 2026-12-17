@@ -14,6 +14,16 @@
 		<!-- Every public member is documented: missing comments fail the build -->
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1570;CS1572;CS1573;CS1574</WarningsAsErrors>
+
+		<!-- Trimming and NativeAOT analyzers: their diagnostics are errors (.editorconfig, categories Trimming and AOT).
+		     The library is not marked trimmable (no IsTrimmable or IsAotCompatible), as in 1.0.0: with the default partial
+		     trimming apps keep it whole, so the bindings of the indicator templates that use reflection keep working.
+		     With full trimming or NativeAOT every assembly is trimmed anyway: templates should use compiled bindings
+		     (x:DataType) there -->
+		<EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+		<EnableAotAnalyzer>true</EnableAotAnalyzer>
+		<!-- Otherwise the MAUI targets turn the trim analyzer off and suppress its warnings (checked by CheckTrimAnalyzer) -->
+		<_MauiDoNotConfigureTrimAnalyzer>true</_MauiDoNotConfigureTrimAnalyzer>
 	</PropertyGroup>
 
 	<!-- NuGet package. The version comes from the tag of the release (scripts/pack.sh, release workflow) -->
@@ -56,5 +66,12 @@
 		<None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
 		<InternalsVisibleTo Include="Plugin.Maui.AdvancedPullToRefresh.Tests" />
 	</ItemGroup>
+
+	<!-- _MauiDoNotConfigureTrimAnalyzer is internal to MAUI: if a release of MAUI stops honoring it, the analyzer would be
+	     off again without a sign. Fail the build instead -->
+	<Target Name="CheckTrimAnalyzer" BeforeTargets="CoreCompile">
+		<Error Condition="'$(EnableTrimAnalyzer)' != 'true' Or '$(SuppressTrimAnalysisWarnings)' == 'true'"
+		       Text="The trim analyzer is off or its warnings are suppressed: check how this version of MAUI configures it (_MauiDoNotConfigureTrimAnalyzer)." />
+	</Target>
 
 </Project>

@@ -227,6 +227,17 @@ public async Task LoadAsync()
 `RefreshRing`, for your templates: `Progress`, `IsSpinning`, `Color`, `TrackColor`, `Thickness`. Its rotation runs on
 the render thread of the platform (Core Animation, `AnimatedVectorDrawable`).
 
+**Colors and dark theme.** `RefreshRing` draws a gray arc on a light gray circle. To change its colors everywhere,
+the ring shown without a template included, or to make it readable in the dark theme, add an implicit style to the
+resources of the app (`App.xaml`, with the `ptr` namespace):
+
+```xml
+<Style TargetType="ptr:RefreshRing">
+    <Setter Property="Color" Value="{AppThemeBinding Light=#5F6368, Dark=#E8EAED}" />
+    <Setter Property="TrackColor" Value="{AppThemeBinding Light=#E3E3E3, Dark=#3C4043}" />
+</Style>
+```
+
 ## How it works
 
 - **iOS**: the control follows the offset and the pan gesture of the list. In push mode the list bounces beyond its top
@@ -262,6 +273,7 @@ start (`default`, `brand`, `arrow`, `dots`, `overlay`, `header`, `code`, `playgr
 
 - `ScrollView` support
 - Mac Catalyst
+- Windows
 - A maximum pull distance and configurable easing of the animations
 
 Ideas and bugs: [open an issue](https://github.com/m1ksoftware/Plugin.Maui.AdvancedPullToRefresh/issues).

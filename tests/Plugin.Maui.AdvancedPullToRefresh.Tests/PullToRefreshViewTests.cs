@@ -9,6 +9,7 @@ namespace Plugin.Maui.AdvancedPullToRefresh.Tests;
 /// Tests of <see cref="PullToRefreshView"/> without a platform: what a custom indicator receives (bindings and
 /// callbacks), the events and the command of a pull.
 /// </summary>
+[Collection(ApplicationCollection.Name)]
 public class PullToRefreshViewTests
 {
 	/// <summary>
@@ -254,6 +255,66 @@ public class PullToRefreshViewTests
 
 		Assert.Equal(0.5, ring.Progress);
 		Assert.False(ring.IsSpinning);
+	}
+
+	/// <summary>
+	/// The default ring follows a whole refresh: it fills while pulling, spins while refreshing and goes back to empty
+	/// at the end.
+	/// </summary>
+	[Fact]
+	public void DefaultIndicator_FollowsTheWholeRefresh()
+	{
+		var view = new PullToRefreshView { MinimumRefreshTime = TimeSpan.Zero, Command = new Command(() => { }) };
+		var ring = Assert.IsType<RefreshRing>(GetIndicatorHost(view).Content);
+
+		view.Tracker.TryBeginPull();
+		view.Tracker.Pull(100);
+		Assert.Equal(1, ring.Progress);
+		Assert.False(ring.IsSpinning);
+
+		view.Tracker.Release();
+		Assert.Equal(PullState.Refreshing, view.State);
+		Assert.True(ring.IsSpinning);
+
+		view.IsRefreshing = false;
+		Assert.Equal(PullState.Idle, view.State);
+		Assert.False(ring.IsSpinning);
+		Assert.Equal(0, ring.Progress);
+	}
+
+	/// <summary>
+	/// The default ring takes the implicit style of the app (e.g. colors for the dark theme), as the rings of the
+	/// templates do; without a style it keeps the defaults of <see cref="RefreshRing"/>.
+	/// </summary>
+	[Fact]
+	public void DefaultIndicator_TakesTheStyleOfTheApp()
+	{
+		Application? previous = Application.Current;
+
+		try
+		{
+			// As in an app: the control in a page of a window of the application, which provides the styles
+			var app = new Application();
+			Application.Current = app;
+			var plain = new PullToRefreshView();
+			_ = new Window(new ContentPage { Content = plain }) { Parent = app };
+			Assert.Equal(Color.FromArgb("#5F6368"), Assert.IsType<RefreshRing>(GetIndicatorHost(plain).Content).Color);
+
+			var style = new Style(typeof(RefreshRing));
+			style.Setters.Add(new Setter { Property = RefreshRing.ColorProperty, Value = Colors.Red });
+			style.Setters.Add(new Setter { Property = RefreshRing.TrackColorProperty, Value = Colors.Navy });
+			app.Resources.Add(style);
+			var styled = new PullToRefreshView();
+			_ = new Window(new ContentPage { Content = styled }) { Parent = app };
+			var ring = Assert.IsType<RefreshRing>(GetIndicatorHost(styled).Content);
+
+			Assert.Equal(Colors.Red, ring.Color);
+			Assert.Equal(Colors.Navy, ring.TrackColor);
+		}
+		finally
+		{
+			Application.Current = previous;
+		}
 	}
 
 	/// <summary>
