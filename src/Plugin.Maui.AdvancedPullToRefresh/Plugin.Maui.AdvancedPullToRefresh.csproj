@@ -68,9 +68,10 @@
 	</ItemGroup>
 
 	<!-- _MauiDoNotConfigureTrimAnalyzer is internal to MAUI: if a release of MAUI stops honoring it, the analyzer would be
-	     off again without a sign. Fail the build instead -->
+	     off again without a sign. Fail the build instead. The warnings must not be suppressed in Release (the package,
+	     the CI); in Debug the iOS SDK suppresses them when it uses the interpreter -->
 	<Target Name="CheckTrimAnalyzer" BeforeTargets="CoreCompile">
-		<Error Condition="'$(EnableTrimAnalyzer)' != 'true' Or '$(SuppressTrimAnalysisWarnings)' == 'true'"
+		<Error Condition="'$(EnableTrimAnalyzer)' != 'true' Or ('$(Configuration)' == 'Release' And '$(SuppressTrimAnalysisWarnings)' == 'true')"
 		       Text="The trim analyzer is off or its warnings are suppressed: check how this version of MAUI configures it (_MauiDoNotConfigureTrimAnalyzer)." />
 	</Target>
 

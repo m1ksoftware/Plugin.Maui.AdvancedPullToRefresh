@@ -19,7 +19,7 @@
                 <VerticalStackLayout Spacing="6" HorizontalOptions="Center" VerticalOptions="Center">
                     <Grid WidthRequest="52" HeightRequest="52" HorizontalOptions="Center">
                         <ptr:RefreshRing Progress="{Binding Progress}" IsSpinning="{Binding IsRefreshing}"
-                                         Color="#F2476A" TrackColor="#F3E3E8" Thickness="3" />
+                                         Color="#F2476A" TrackColor="{DynamicResource BrandTrack}" Thickness="3" />
                         <Image Source="brand_mark.png" WidthRequest="26" HeightRequest="26" />
                     </Grid>
                     <Label Text="Pull to refresh" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center">
@@ -37,9 +37,9 @@
                 </VerticalStackLayout>
             </DataTemplate>
         </ptr:PullToRefreshView.IndicatorTemplate>
-        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{DynamicResource PageBackground}">
             <CollectionView.Header>
-                <Label Text="PULL DOWN · RING, LOGO AND TEXTS" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+                <Label Text="PULL DOWN · RING, LOGO AND TEXTS" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{DynamicResource PageBackground}" />
             </CollectionView.Header>
         </CollectionView>
     </ptr:PullToRefreshView>

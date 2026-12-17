@@ -13,9 +13,9 @@
     <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
                            Command="{Binding RefreshCommand}">
 
-        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{DynamicResource PageBackground}">
             <CollectionView.Header>
-                <Label Text="PULL DOWN · NO TEMPLATE: THE REFRESHRING" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+                <Label Text="PULL DOWN · NO TEMPLATE: THE REFRESHRING" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{DynamicResource PageBackground}" />
             </CollectionView.Header>
         </CollectionView>
     </ptr:PullToRefreshView>

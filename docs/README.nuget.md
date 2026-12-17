@@ -258,7 +258,8 @@ dotnet build samples/AdvancedPullToRefresh.Showcase -f net11.0-ios -t:Run
 
 The catalog shows the versions of .NET and MAUI the app runs on. The environment variable `PTR_DEMO` opens a demo at
 start (`default`, `brand`, `arrow`, `dots`, `overlay`, `header`, `code`, `playground`), handy for recordings:
-`SIMCTL_CHILD_PTR_DEMO=overlay xcrun simctl launch booted com.m1ksoftware.ptrshowcase`.
+`SIMCTL_CHILD_PTR_DEMO=overlay xcrun simctl launch booted com.m1ksoftware.ptrshowcase`. The app is light; `PTR_THEME=dark`
+starts it in the dark theme (`SIMCTL_CHILD_PTR_THEME=dark`).
 
 ## Limits
 

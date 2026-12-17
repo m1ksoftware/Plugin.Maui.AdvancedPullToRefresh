@@ -18,9 +18,9 @@
                 <indicators:BouncingDotsIndicator />
             </DataTemplate>
         </ptr:PullToRefreshView.IndicatorTemplate>
-        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{DynamicResource PageBackground}">
             <CollectionView.Header>
-                <Label Text="PULL DOWN · ANIMATIONS DRIVEN BY THE PULL" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+                <Label Text="PULL DOWN · ANIMATIONS DRIVEN BY THE PULL" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{DynamicResource PageBackground}" />
             </CollectionView.Header>
         </CollectionView>
     </ptr:PullToRefreshView>

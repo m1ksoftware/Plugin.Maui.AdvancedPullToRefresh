@@ -13,15 +13,15 @@
         <ptr:PullToRefreshView IsRefreshing="{Binding IsRefreshing}"
                                Command="{Binding RefreshCommand}"
                                IndicatorOffset="{Binding Height, Source={x:Reference Header}, x:DataType=Border}">
-            <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+            <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{DynamicResource PageBackground}">
                 <CollectionView.Header>
-                    <BoxView Color="{StaticResource PageBackground}"
+                    <BoxView Color="{DynamicResource PageBackground}"
                              HeightRequest="{Binding Height, Source={x:Reference Header}, x:DataType=Border}" />
                 </CollectionView.Header>
             </CollectionView>
         </ptr:PullToRefreshView>
 
-        <Border x:Name="Header" VerticalOptions="Start" StrokeThickness="0" BackgroundColor="#E6F5F5FA" Padding="20,4,20,14">
+        <Border x:Name="Header" VerticalOptions="Start" StrokeThickness="0" BackgroundColor="{DynamicResource HeaderBackground}" Padding="20,4,20,14">
             <VerticalStackLayout Spacing="2">
                 <Label Text="Inbox" Style="{StaticResource Title}" />
                 <Label Text="A translucent header over the list: the indicator appears under it." Style="{StaticResource Secondary}" />

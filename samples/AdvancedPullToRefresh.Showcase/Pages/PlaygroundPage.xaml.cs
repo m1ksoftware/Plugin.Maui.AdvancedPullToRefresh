@@ -30,7 +30,7 @@ public partial class PlaygroundPage : ContentPage
 	/// <summary>
 	/// The events.
 	/// </summary>
-	private readonly Label log = new() { FontFamily = "monospace", FontSize = 12, TextColor = Color.FromArgb("#6B6B80") };
+	private readonly Label log = new() { FontFamily = "monospace", FontSize = 12 };
 
 	/// <summary>
 	/// The last movement of the pull.
@@ -54,6 +54,7 @@ public partial class PlaygroundPage : ContentPage
 	{
 		InitializeComponent();
 		BindingContext = this.feed;
+		this.log.SetDynamicResource(Label.TextColorProperty, "TextSecondary");
 		this.BuildSettings();
 		SizeChanged += (_, _) => this.ApplyLayout();
 	}

@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- The palette of the showcase, light and dark: at start the app copies the colors of its theme to the keys without
+     suffix (App.ApplyPalette), which the pages use as DynamicResource -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="Primary">#3D3AC4</Color>
-    <Color x:Key="PrimaryLight">#5B5BF7</Color>
-    <Color x:Key="PrimarySoft">#ECEBFF</Color>
-    <Color x:Key="Accent">#FFB020</Color>
-    <Color x:Key="PageBackground">#F5F5FA</Color>
-    <Color x:Key="Surface">#FFFFFF</Color>
-    <Color x:Key="Text">#1C1B29</Color>
-    <Color x:Key="TextSecondary">#6B6B80</Color>
-    <Color x:Key="Line">#E6E6EF</Color>
-    <Color x:Key="Success">#22A06B</Color>
+    <Color x:Key="Primary.Light">#3D3AC4</Color>
+    <Color x:Key="PrimaryLight.Light">#5B5BF7</Color>
+    <Color x:Key="PrimarySoft.Light">#ECEBFF</Color>
+    <Color x:Key="Accent.Light">#FFB020</Color>
+    <Color x:Key="PageBackground.Light">#F5F5FA</Color>
+    <Color x:Key="HeaderBackground.Light">#E6F5F5FA</Color>
+    <Color x:Key="Surface.Light">#FFFFFF</Color>
+    <Color x:Key="Text.Light">#1C1B29</Color>
+    <Color x:Key="TextSecondary.Light">#6B6B80</Color>
+    <Color x:Key="Line.Light">#E6E6EF</Color>
+    <Color x:Key="Success.Light">#22A06B</Color>
+    <Color x:Key="BrandTrack.Light">#F3E3E8</Color>
+
+    <Color x:Key="Primary.Dark">#7C79FF</Color>
+    <Color x:Key="PrimaryLight.Dark">#8E8CFF</Color>
+    <Color x:Key="PrimarySoft.Dark">#2A2856</Color>
+    <Color x:Key="Accent.Dark">#FFB020</Color>
+    <Color x:Key="PageBackground.Dark">#121218</Color>
+    <Color x:Key="HeaderBackground.Dark">#E6121218</Color>
+    <Color x:Key="Surface.Dark">#1D1D26</Color>
+    <Color x:Key="Text.Dark">#F2F2F7</Color>
+    <Color x:Key="TextSecondary.Dark">#A3A3B8</Color>
+    <Color x:Key="Line.Dark">#2E2E3B</Color>
+    <Color x:Key="Success.Dark">#2FC27F</Color>
+    <Color x:Key="BrandTrack.Dark">#4A2C36</Color>
 </ResourceDictionary>

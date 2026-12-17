@@ -17,19 +17,19 @@
         <ptr:PullToRefreshView.IndicatorTemplate>
             <DataTemplate x:DataType="ptr:PullIndicatorContext">
                 <Border WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 22"
-                        BackgroundColor="White" HorizontalOptions="Center" VerticalOptions="Center">
+                        BackgroundColor="{DynamicResource Surface}" HorizontalOptions="Center" VerticalOptions="Center">
                     <Border.Shadow>
                         <Shadow Brush="Black" Opacity="0.2" Radius="8" Offset="0,2" />
                     </Border.Shadow>
                     <ptr:RefreshRing WidthRequest="24" HeightRequest="24" Progress="{Binding Progress}"
-                                     IsSpinning="{Binding IsRefreshing}" Color="{StaticResource Primary}"
+                                     IsSpinning="{Binding IsRefreshing}" Color="{DynamicResource Primary}"
                                      TrackColor="Transparent" Thickness="3" />
                 </Border>
             </DataTemplate>
         </ptr:PullToRefreshView.IndicatorTemplate>
-        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{StaticResource PageBackground}">
+        <CollectionView ItemsSource="{Binding Items}" ItemTemplate="{StaticResource FeedItemTemplate}" BackgroundColor="{DynamicResource PageBackground}">
             <CollectionView.Header>
-                <Label Text="PULL DOWN · THE LIST STAYS STILL" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{StaticResource PageBackground}" />
+                <Label Text="PULL DOWN · THE LIST STAYS STILL" Style="{StaticResource Caption}" Padding="16,14,16,10" BackgroundColor="{DynamicResource PageBackground}" />
             </CollectionView.Header>
         </CollectionView>
     </ptr:PullToRefreshView>

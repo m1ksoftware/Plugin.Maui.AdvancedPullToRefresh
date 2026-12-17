@@ -24,18 +24,22 @@ public sealed class ArrowIndicator : ContentView, IPullToRefreshIndicator
 	/// <summary>
 	/// The spinner of the refresh.
 	/// </summary>
-	private readonly ActivityIndicator spinner = new() { WidthRequest = 22, HeightRequest = 22, IsVisible = false, Color = Color.FromArgb("#3D3AC4") };
+	private readonly ActivityIndicator spinner = new() { WidthRequest = 22, HeightRequest = 22, IsVisible = false };
 
 	/// <summary>
 	/// The text of the phase.
 	/// </summary>
-	private readonly Label label = new() { Text = "Pull to refresh", FontSize = 14, TextColor = Color.FromArgb("#6B6B80"), VerticalOptions = LayoutOptions.Center };
+	private readonly Label label = new() { Text = "Pull to refresh", FontSize = 14, VerticalOptions = LayoutOptions.Center };
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="ArrowIndicator"/> class.
 	/// </summary>
 	public ArrowIndicator()
 	{
+		// Colors of the palette of the app, light or dark
+		this.spinner.SetDynamicResource(ActivityIndicator.ColorProperty, "Primary");
+		this.label.SetDynamicResource(Label.TextColorProperty, "TextSecondary");
+
 		var icon = new Grid { WidthRequest = 24, HeightRequest = 24 };
 		icon.Add(this.arrow);
 		icon.Add(this.spinner);
